@@ -1,14 +1,18 @@
 package com.gabryel.biblioteca.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gabryel.biblioteca.dto.request.AuthorRequestDTO;
+import com.gabryel.biblioteca.dto.request.get.AuthorRequestGetDTO;
 import com.gabryel.biblioteca.dto.response.AuthorResponseDTO;
 import com.gabryel.biblioteca.service.AuthorService;
 
@@ -25,5 +29,16 @@ public class AuthorController {
 	@PostMapping
 	public ResponseEntity<AuthorResponseDTO> toCreate(@RequestBody @Valid AuthorRequestDTO dto){
 		return ResponseEntity.ok(service.toCreate(dto));
+	}
+	
+	@GetMapping
+	public ResponseEntity<List<AuthorResponseDTO>> toListAll(){
+		return ResponseEntity.ok(service.toListAll());
+	}
+	
+	@PostMapping("/find-name")
+	public ResponseEntity<AuthorResponseDTO> toFindAuthorByName(@RequestBody @Valid
+			AuthorRequestGetDTO dto){
+		return ResponseEntity.ok(service.toFindAuthorByName(dto));
 	}
 }
