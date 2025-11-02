@@ -19,9 +19,9 @@ public class AuthorService {
 	private AuthorRepository reposiory;
 	
 	public AuthorResponseDTO toCreate(AuthorRequestDTO dto) {
-		Optional<AuthorModel> existingAuthor = reposiory.findByAuthorNameContainingIgnoreCase(dto.name());
-		if(existingAuthor.isEmpty())
-			throw new AuthorException("Author with name: '" + dto.name() + "' do not found");
+		Optional<AuthorModel> existingAuthor = reposiory.findByNameContainingIgnoreCase(dto.name());
+		if(existingAuthor.isPresent())
+			throw new AuthorException("Author with name: '" + dto.name() + "' already exists");
 		AuthorModel author = AuthorMapper.toModel(dto);
 		AuthorModel saved = reposiory.save(author);
 		return AuthorMapper.toDTO(saved);

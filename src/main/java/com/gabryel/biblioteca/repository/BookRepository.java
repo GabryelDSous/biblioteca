@@ -11,5 +11,5 @@ import com.gabryel.biblioteca.model.PublisherModel;
 
 @Repository
 public interface BookRepository extends JpaRepository<BookModel, UUID>{
-	List<BookModel> findByBookNameContainingIgnoreCase(String name);
+	List<BookModel> findByNameContainingIgnoreCase(String name);
 }

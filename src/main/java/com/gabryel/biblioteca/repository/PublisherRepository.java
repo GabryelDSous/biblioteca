@@ -6,7 +6,9 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import com.gabryel.biblioteca.model.PublisherModel;
+
 @Repository
-public interface PublisherRepository extends JpaRepository<PublisherRepository, UUID>{
+public interface PublisherRepository extends JpaRepository<PublisherModel, UUID>{
 	Optional<PublisherRepository> findByNameContainingIgnoreCase(String name);
 }

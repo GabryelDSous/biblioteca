@@ -10,5 +10,5 @@ import com.gabryel.biblioteca.model.AuthorModel;
 
 @Repository
 public interface AuthorRepository extends JpaRepository<AuthorModel, UUID>{
-	Optional<AuthorModel> findByAuthorNameContainingIgnoreCase(String name);
+	Optional<AuthorModel> findByNameContainingIgnoreCase(String name);
 }
