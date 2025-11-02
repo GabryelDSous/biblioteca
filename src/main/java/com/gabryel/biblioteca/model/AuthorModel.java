@@ -32,8 +32,8 @@ public class AuthorModel implements Serializable{
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	
-	@Column(nullable = false, unique = true, length = 200)
-	private String authorName;
+	@Column(nullable = false, unique = true, length = 200, name = "author_name")
+	private String name;
 	
 	// book - OneToMany
 	@OneToMany(mappedBy = "authors", fetch = FetchType.LAZY)
@@ -49,11 +49,11 @@ public class AuthorModel implements Serializable{
 	}
 
 	public String getAuthorName() {
-		return authorName;
+		return name;
 	}
 
-	public void setAuthorName(String authorName) {
-		this.authorName = authorName;
+	public void setAuthorName(String name) {
+		this.name = name;
 	}
 
 	public Set<BookModel> getBooks() {

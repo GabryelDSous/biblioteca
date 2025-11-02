@@ -32,7 +32,7 @@ public class BookModel implements Serializable{
 	private UUID id;
 	
 	@Column(nullable = false, length = 150, name = "book_name")
-	private String bookName;
+	private String name;
 	
 	@Column(nullable = false, name = "publication_data")
 	private LocalDate publicationData;
@@ -65,11 +65,11 @@ public class BookModel implements Serializable{
 	}
 
 	public String getBookName() {
-		return bookName;
+		return name;
 	}
 
-	public void setBookName(String bookName) {
-		this.bookName = bookName;
+	public void setBookName(String name) {
+		this.name = name;
 	}
 
 	public LocalDate getPublicationData() {
