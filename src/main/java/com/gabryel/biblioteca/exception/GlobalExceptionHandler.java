@@ -12,6 +12,17 @@ import jakarta.servlet.http.HttpServletRequest;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+	@ExceptionHandler(AuthorException.class)
+	public ResponseEntity<ErrorResponse> handleAuthorException(AuthorException ex, HttpServletRequest request){
+		ErrorResponse error = new ErrorResponse(
+				LocalDateTime.now(),
+				HttpStatus.NOT_FOUND.value(), 
+				"Not Found", 
+				ex.getMessage(),
+				request.getPathInfo());
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+	}
+	
 	@ExceptionHandler(RuntimeException.class)
 	public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException ex, HttpServletRequest request){
 		ErrorResponse error = new ErrorResponse(LocalDateTime.now(),
