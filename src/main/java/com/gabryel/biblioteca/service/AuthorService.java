@@ -7,7 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.gabryel.biblioteca.dto.request.AuthorRequestDTO;
-import com.gabryel.biblioteca.dto.request.get.AuthorRequestGetDTO;
+import com.gabryel.biblioteca.dto.request.get.author.AuthorRequestGetIdDTO;
+import com.gabryel.biblioteca.dto.request.get.author.AuthorRequestGetNameDTO;
 import com.gabryel.biblioteca.dto.response.AuthorResponseDTO;
 import com.gabryel.biblioteca.exception.AuthorException;
 import com.gabryel.biblioteca.mapper.AuthorMapper;
@@ -41,10 +42,31 @@ public class AuthorService {
 				.toList();
 	}
 	
-	public AuthorResponseDTO toFindAuthorByName(AuthorRequestGetDTO dto) {
-		AuthorModel model = reposiory.findByNameContainingIgnoreCase(dto.name())
+	public AuthorResponseDTO toFindAuthorByName(AuthorRequestGetNameDTO dto) {
+		AuthorModel existingAuthors = reposiory.findByNameContainingIgnoreCase(dto.name())
 				.orElseThrow(() -> new AuthorException("Author with name: '" + 
 							dto.name() + "' do not exists"));
-		return AuthorMapper.toDTO(model);
+		return AuthorMapper.toDTO(existingAuthors);
+	}
+
+	@Transactional
+	public AuthorResponseDTO toUpdate(AuthorRequestGetIdDTO dto) {
+		Optional<AuthorModel> existingAuthors = reposiory.findById(dto.id());
+		if(existingAuthors.isEmpty())
+			throw new AuthorException("Author with id: '" +  dto.id() + "' do not exists");
+		
+		AuthorModel author = new AuthorModel();
+		author.setId(dto.id());
+		author.setAuthorName(dto.name());
+		AuthorModel saved = reposiory.save(author);
+		return AuthorMapper.toDTO(saved);
+	}
+	
+	@Transactional
+	public void toDelete(AuthorRequestGetIdDTO dto) {
+		Optional<AuthorModel> existingAuthor = reposiory.findById(dto.id());
+		if(existingAuthor.isEmpty())
+			throw new AuthorException("Author with id: '" +  dto.id() + "' do not exists");
+		reposiory.deleteById(dto.id());
 	}
 }

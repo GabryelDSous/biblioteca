@@ -5,14 +5,17 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.gabryel.biblioteca.dto.request.AuthorRequestDTO;
-import com.gabryel.biblioteca.dto.request.get.AuthorRequestGetDTO;
+import com.gabryel.biblioteca.dto.request.get.author.AuthorRequestGetIdDTO;
+import com.gabryel.biblioteca.dto.request.get.author.AuthorRequestGetNameDTO;
 import com.gabryel.biblioteca.dto.response.AuthorResponseDTO;
 import com.gabryel.biblioteca.service.AuthorService;
 
@@ -38,7 +41,19 @@ public class AuthorController {
 	
 	@PostMapping("/find-name")
 	public ResponseEntity<AuthorResponseDTO> toFindAuthorByName(@RequestBody @Valid
-			AuthorRequestGetDTO dto){
+			AuthorRequestGetNameDTO dto){
 		return ResponseEntity.ok(service.toFindAuthorByName(dto));
+	}
+	
+	@PutMapping
+	public ResponseEntity<AuthorResponseDTO> toUpdate(@RequestBody @Valid 
+			AuthorRequestGetIdDTO dto){
+		return ResponseEntity.ok(service.toUpdate(dto));
+	}
+	
+	@DeleteMapping
+	public ResponseEntity<String> toDelete(@RequestBody @Valid AuthorRequestGetIdDTO dto){
+		service.toDelete(dto);
+		return ResponseEntity.ok("Successfully deleted");
 	}
 }
