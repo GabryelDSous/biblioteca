@@ -1,6 +1,7 @@
 package com.gabryel.biblioteca.model;
 
 import java.io.Serializable;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -13,17 +14,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "tb_author")
-@AllArgsConstructor
-@NoArgsConstructor
-@Getter
-@Setter
 public class AuthorModel implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
@@ -32,11 +25,10 @@ public class AuthorModel implements Serializable{
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	
-	@Column(nullable = false, unique = true, length = 200, name = "author_name")
+	@Column(nullable = false, unique = true, length = 200)
 	private String name;
 	
-	// book - OneToMany
-	@OneToMany(mappedBy = "authors", fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "author", fetch = FetchType.LAZY)
 	Set<BookModel> books = new HashSet<BookModel>();
 
 	// Getters and Setters
@@ -48,11 +40,11 @@ public class AuthorModel implements Serializable{
 		this.id = id;
 	}
 
-	public String getAuthorName() {
+	public String getName() {
 		return name;
 	}
 
-	public void setAuthorName(String name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 

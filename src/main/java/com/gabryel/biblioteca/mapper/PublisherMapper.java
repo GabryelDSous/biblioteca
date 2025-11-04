@@ -12,7 +12,7 @@ public class PublisherMapper {
 		return model;
 	}
 	
-	public static PublisherResponseDTO dto(PublisherModel model) {
+	public static PublisherResponseDTO toDTO(PublisherModel model) {
 		PublisherResponseDTO dto = new PublisherResponseDTO(model.getId(), model.getName());
 		return dto;
 	}

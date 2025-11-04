@@ -11,6 +11,17 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+	
+	@ExceptionHandler(PublisherException.class)
+	public ResponseEntity<ErrorResponse> handlePublisherException(PublisherException ex, HttpServletRequest request){
+		ErrorResponse error = new ErrorResponse(
+				LocalDateTime.now(), 
+				HttpStatus.NOT_FOUND.value(),
+				"Not Found", 
+				ex.getMessage(), 
+				request.getPathInfo());
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+	}
 
 	@ExceptionHandler(BookException.class)
 	public ResponseEntity<ErrorResponse> handleBookException(BookException ex, HttpServletRequest request){
@@ -20,7 +31,7 @@ public class GlobalExceptionHandler {
 				"Not Found", 
 				ex.getMessage(),
 				request.getPathInfo());
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
 	}
 	
 	@ExceptionHandler(AuthorException.class)
@@ -31,7 +42,7 @@ public class GlobalExceptionHandler {
 				"Not Found", 
 				ex.getMessage(),
 				request.getPathInfo());
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
 	}
 	
 	@ExceptionHandler(RuntimeException.class)

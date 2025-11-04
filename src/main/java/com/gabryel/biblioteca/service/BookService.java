@@ -56,12 +56,12 @@ public class BookService {
 		BookModel existingBook = repository.findById(dto.id())
 				.orElseThrow(() -> new BookException("Book could not be found"));
 		if(dto.id().equals(existingBook.getId()) &&
-			dto.name().equals(existingBook.getBookName()) &&
+			dto.name().equals(existingBook.getName()) &&
 					dto.publicationData().equals(existingBook.getPublicationData()))
 				throw new RuntimeException("no update"); 
 		BookModel book = new BookModel();
 		book.setId(dto.id());
-		book.setBookName(dto.name());
+		book.setName(dto.name());
 		book.setPublicationData(dto.publicationData());
 		BookModel saved = repository.save(book);
 		return BookMapper.toDTO(saved);

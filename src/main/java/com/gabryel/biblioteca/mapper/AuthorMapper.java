@@ -8,12 +8,12 @@ public class AuthorMapper {
 
 	public static AuthorModel toModel(AuthorRequestDTO dto) {
 		AuthorModel model = new AuthorModel();
-		model.setAuthorName(dto.name());
+		model.setName(dto.name());
 		return model;
 	}
 	
 	public static AuthorResponseDTO toDTO(AuthorModel model) {
-		AuthorResponseDTO dto = new AuthorResponseDTO(model.getId(), model.getAuthorName());
+		AuthorResponseDTO dto = new AuthorResponseDTO(model.getId(), model.getName());
 		return dto;
 	}
 }

@@ -24,7 +24,7 @@ public class PublisherModel implements Serializable{
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	
-	@Column(nullable = false, unique = true, name = "publisher_name")
+	@Column(nullable = false, unique = true)
 	private String name;
 	
 	// books - OneToMany

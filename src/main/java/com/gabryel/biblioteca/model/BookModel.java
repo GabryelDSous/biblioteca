@@ -31,10 +31,10 @@ public class BookModel implements Serializable{
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private UUID id;
 	
-	@Column(nullable = false, length = 150, name = "book_name")
+	@Column(nullable = false, length = 150)
 	private String name;
 	
-	@Column(nullable = false, name = "publication_data")
+	@Column(nullable = false)
 	private LocalDate publicationData;
 	
 	// publisher - editora relacionamento ManyToOne
@@ -42,14 +42,10 @@ public class BookModel implements Serializable{
 	@JoinColumn(name = "publisher_id")
 	private PublisherModel publisher;
 	
-	// author - autores ManyToMany
-	@ManyToMany(fetch = FetchType.LAZY)
-	@JoinTable(
-			name = "tb_book_author",
-			joinColumns =  @JoinColumn(name = "book_id"),
-			inverseJoinColumns = @JoinColumn(name = "book_author")
-			)
-	Set<AuthorModel> authors = new HashSet<AuthorModel>();
+	// author - autores ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "author_id")
+	private AuthorModel author;
 	
 	// review - OneToMany
 	@OneToMany(mappedBy = "book", cascade = CascadeType.ALL)
@@ -64,11 +60,11 @@ public class BookModel implements Serializable{
 		this.id = id;
 	}
 
-	public String getBookName() {
+	public String getName() {
 		return name;
 	}
 
-	public void setBookName(String name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 
@@ -88,12 +84,12 @@ public class BookModel implements Serializable{
 		this.publisher = publisher;
 	}
 
-	public Set<AuthorModel> getAuthors() {
-		return authors;
+	public AuthorModel getAuthor() {
+		return author;
 	}
 
-	public void setAuthors(Set<AuthorModel> authors) {
-		this.authors = authors;
+	public void setAuthor(AuthorModel author) {
+		this.author = author;
 	}
 
 	public List<ReviewModel> getReviews() {

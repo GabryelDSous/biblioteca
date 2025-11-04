@@ -57,7 +57,7 @@ public class AuthorService {
 		
 		AuthorModel author = new AuthorModel();
 		author.setId(dto.id());
-		author.setAuthorName(dto.name());
+		author.setName(dto.name());
 		AuthorModel saved = reposiory.save(author);
 		return AuthorMapper.toDTO(saved);
 	}

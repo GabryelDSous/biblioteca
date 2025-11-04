@@ -8,13 +8,13 @@ public class BookMapper {
 
 	public static BookModel toModel(BookRequestDTO dto) {
 		BookModel model = new BookModel();
-		model.setBookName(dto.name());
+		model.setName(dto.name());
 		model.setPublicationData(dto.publicationData());
 		return model;
 	}
 	
 	public static BookResponseDTO toDTO(BookModel model) {
-		BookResponseDTO dto = new BookResponseDTO(model.getId(), model.getBookName(), model.getPublicationData());
+		BookResponseDTO dto = new BookResponseDTO(model.getId(), model.getName(), model.getPublicationData());
 		return dto;
 	}
 }
